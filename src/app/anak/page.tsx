@@ -17,19 +17,23 @@ export default async function AnakSayaPage() {
     .eq("aktif", true)
     .order("tanggal_lahir", { ascending: false });
   const list = (anak ?? []) as ChildRow[];
-  const { data: latest } = list.length
+  const { data: latestRaw } = list.length
     ? await db
-        .from("child_latest")
+        .from("measurements")
         .select("child_id,tanggal_ukur,umur_bulan,berat_kg,tinggi_cm,z_tbu,status")
         .in("child_id", list.map((c) => c.id))
+        .order("tanggal_ukur", { ascending: false })
     : { data: [] };
-  const last = new Map(((latest ?? []) as LatestRow[]).map((l) => [l.child_id, l]));
+  const last = new Map<string, LatestRow>();
+  for (const m of (latestRaw ?? []) as LatestRow[]) {
+    if (!last.has(m.child_id)) last.set(m.child_id, m);
+  }
   const today = todayWib();
 
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-extrabold text-kelor-900">Halo, {user.nama.split(" ")[0]} 👋</h1>
+        <h1 className="text-2xl font-extrabold text-kelor-900">Halo, {user.nama} 👋</h1>
         <p className="text-sm text-neutral-600">Pantau tumbuh kembang anak Anda di sini.</p>
       </div>
 

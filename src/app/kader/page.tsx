@@ -33,7 +33,7 @@ export default async function KaderHome({ searchParams }: { searchParams: Promis
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-extrabold text-kelor-900">
-          {user.role === "kader" ? `Kader ${user.nama.split(" ")[0]}` : ROLE_LABEL[user.role]}
+          {user.role === "kader" ? user.nama : ROLE_LABEL[user.role]}
         </h1>
         <p className="text-sm text-neutral-600">{nama ? `Dusun ${nama}` : "Semua dusun"}</p>
       </div>

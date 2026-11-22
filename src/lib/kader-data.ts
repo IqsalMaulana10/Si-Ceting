@@ -15,7 +15,10 @@ export interface ChildWithLatest {
   latest: LatestRow | null;
 }
 
-/** Semua anak (aktif) + pengukuran terakhirnya, terfilter oleh RLS pengguna. */
+/**
+ * Semua anak (aktif) + pengukuran terakhirnya, terfilter oleh RLS pengguna.
+ * Query langsung ke tabel measurements tanpa ketergantungan view SQL terpisah.
+ */
 export async function loadChildrenWithLatest(
   db: SupabaseClient,
   dusunId: number | null,
@@ -30,15 +33,30 @@ export async function loadChildrenWithLatest(
     if (dusunId) q = q.eq("dusun_id", dusunId);
     return q;
   });
-  const latest = await fetchAll<LatestRow>((from, to) =>
+
+  if (children.length === 0) return [];
+
+  // Ambil pengukuran dari tabel measurements secara langsung
+  const measurements = await fetchAll<LatestRow>((from, to) =>
     db
-      .from("child_latest")
+      .from("measurements")
       .select("child_id,tanggal_ukur,umur_bulan,berat_kg,tinggi_cm,z_tbu,status")
-      .order("child_id")
+      .order("tanggal_ukur", { ascending: false })
       .range(from, to),
   );
-  const map = new Map(latest.map((l) => [l.child_id, l]));
-  return children.map((child) => ({ child, latest: map.get(child.id) ?? null }));
+
+  // Ambil pengukuran paling baru untuk setiap anak
+  const latestMap = new Map<string, LatestRow>();
+  for (const m of measurements) {
+    if (!latestMap.has(m.child_id)) {
+      latestMap.set(m.child_id, m);
+    }
+  }
+
+  return children.map((child) => ({
+    child,
+    latest: latestMap.get(child.id) ?? null,
+  }));
 }
 
 export interface Ringkasan {
