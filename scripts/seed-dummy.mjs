@@ -7,7 +7,6 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
-import rawWho from "../src/lib/who/who-tables.json" with { type: "json" };
 
 const DOMAIN = "akun.siceting.id";
 const cred = (p, n) => `${p}::${n}`;

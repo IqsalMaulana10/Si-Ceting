@@ -7,7 +7,8 @@ const TABS = [
   { href: "/kader", label: "Ringkasan" },
   { href: "/kader/anak", label: "Data Anak" },
   { href: "/kader/input", label: "Input Massal" },
-  { href: "/kader/rekap", label: "Rekap" },
+  { href: "/kader/rekap", label: "Rekap & Excel" },
+  { href: "/posyandu", label: "Jadwal & Absensi" },
 ];
 
 export function KaderTabs() {
