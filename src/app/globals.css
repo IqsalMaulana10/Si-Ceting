@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f2;
+  --foreground: #1f2a1f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Warna utama Si Ceting: hijau daun kelor + oranye hangat */
+  --color-kelor-50: #eef7ee;
+  --color-kelor-100: #d7ecd8;
+  --color-kelor-200: #b0d9b3;
+  --color-kelor-500: #43a047;
+  --color-kelor-700: #2e7d32;
+  --color-kelor-900: #1b5e20;
+  --color-jingga-50: #fff4e5;
+  --color-jingga-100: #ffe3bf;
+  --color-jingga-500: #f59e0b;
+  --color-jingga-700: #b45309;
+  --color-krem: #faf8f2;
+
+  /* Status gizi */
+  --color-status-normal: #2e7d32;
+  --color-status-waspada: #f9a825;
+  --color-status-stunting: #ef6c00;
+  --color-status-berat: #c62828;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Ruang aman untuk bottom nav di HP */
+.safe-bottom {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }
