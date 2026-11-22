@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,7 +8,7 @@ const ITEMS = [
   { href: "/cek", label: "Cek Anak", icon: "📏" },
   { href: "/resep", label: "Resep", icon: "🍲" },
   { href: "/posyandu", label: "Posyandu", icon: "📅" },
-  { href: "/masuk", label: "Akun", icon: "👤" },
+  { href: "/akun", label: "Akun", icon: "👤" },
 ];
 
 export function BottomNav() {
@@ -47,3 +47,4 @@ export function BottomNav() {
     </nav>
   );
 }
+

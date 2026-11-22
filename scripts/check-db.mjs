@@ -1,0 +1,12 @@
+﻿import { createClient } from "@supabase/supabase-js";
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const admin = createClient(url, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false } });
+const anon = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
+const a = await admin.from("dusun").select("id", { count: "exact", head: true });
+console.log("admin dusun:", a.count, a.error?.message ?? "ok");
+const p = await admin.from("profiles").select("kode,role");
+console.log("profiles:", p.data, p.error?.message ?? "");
+const b = await anon.from("dusun").select("id");
+console.log("anon dusun (harus kosong/ditolak):", b.data?.length, b.error?.message ?? "");
+const c = await anon.from("children").select("id");
+console.log("anon children (harus kosong/ditolak):", c.data?.length, c.error?.message ?? "");

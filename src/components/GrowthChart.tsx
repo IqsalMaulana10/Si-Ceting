@@ -72,7 +72,8 @@ export function GrowthChart({ indicator, sex, points }: Props) {
           <Line dataKey="sd2" name="+2 SD" stroke="#ef6c00" dot={false} strokeDasharray="4 3" legendType="none" />
           <Line dataKey="sd3" name="+3 SD" stroke="#c62828" dot={false} strokeDasharray="4 3" legendType="none" />
           <Scatter
-            data={points.map((p) => ({ month: p.month, anak: p.value }))}
+            data={[...points].sort((a, b) => a.month - b.month).map((p) => ({ month: p.month, anak: p.value }))}
+            line={{ stroke: "#1d4ed8", strokeWidth: 2 }}
             dataKey="anak"
             name="Anak"
             fill="#1d4ed8"
@@ -84,4 +85,5 @@ export function GrowthChart({ indicator, sex, points }: Props) {
     </div>
   );
 }
+
 

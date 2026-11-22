@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { APP_NAME, APP_TAGLINE } from "@/lib/constants";
 
 export function Header() {
@@ -27,3 +27,4 @@ export function Header() {
     </header>
   );
 }
+

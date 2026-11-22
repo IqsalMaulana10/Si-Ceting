@@ -1,9 +1,8 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Aplikasi ini banyak membaca data per-pengguna (login), jadi dibuat dinamis biasa
+  // tanpa Cache Components agar data kesehatan tidak pernah ikut ter-cache.
   turbopack: {
     rules: {
       "*.css": {
