@@ -6,7 +6,7 @@ import { GrowthChart } from "@/components/GrowthChart";
 import { ageInMonths, expectedMethod, type MeasureMethod, type Sex } from "@/lib/who/zscore";
 
 const input =
-  "w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-base outline-none focus:border-kelor-700 focus:ring-2 focus:ring-kelor-200";
+  "w-full rounded-xl border border-kelor-200 bg-white/80 px-3 py-2.5 text-base outline-none focus:border-kelor-700 focus:ring-2 focus:ring-kelor-200";
 
 export function PengukuranForm({
   childId,
@@ -25,7 +25,7 @@ export function PengukuranForm({
   const cara = metode || saran;
 
   return (
-    <form action={action} className="space-y-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-kelor-100">
+    <form action={action} className="space-y-3 glass p-4">
       <h2 className="text-lg font-extrabold text-kelor-900">Tambah pengukuran</h2>
       <input type="hidden" name="child_id" value={childId} />
       <input type="hidden" name="cara" value={cara} />
@@ -58,6 +58,24 @@ export function PengukuranForm({
           <input id="tb" name="tinggi" inputMode="decimal" placeholder="75,5" className={input} required />
         </div>
       </div>
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <label htmlFor="lk" className="mb-1 block text-sm font-semibold text-neutral-700">
+            Lingkar kepala (cm) <span className="font-normal text-neutral-500">opsional</span>
+          </label>
+          <input id="lk" name="lk" inputMode="decimal" placeholder="46,5" className={input} />
+        </div>
+        <div>
+          <label htmlFor="lila" className="mb-1 block text-sm font-semibold text-neutral-700">
+            LILA (cm) <span className="font-normal text-neutral-500">opsional</span>
+          </label>
+          <input id="lila" name="lila" inputMode="decimal" placeholder="14,5" className={input} />
+        </div>
+      </div>
+      <p className="-mt-1 text-xs text-neutral-500">
+        LK dan LILA hanya data pelengkap. Status stunting tetap dihitung dari tinggi menurut umur. LILA dinilai
+        untuk usia 6-59 bulan.
+      </p>
       <div className="grid grid-cols-2 gap-2">
         {(
           [
@@ -87,7 +105,7 @@ export function PengukuranForm({
       {state.ok && <p className="rounded-lg bg-kelor-50 px-3 py-2 text-sm text-kelor-900">{state.ok}</p>}
       <button
         disabled={pending}
-        className="w-full rounded-xl bg-kelor-700 px-4 py-3 font-extrabold text-white disabled:opacity-60"
+        className="w-full rounded-full bg-kelor-700 px-4 py-3 font-extrabold text-white disabled:opacity-60"
       >
         {pending ? "Menyimpan..." : "Simpan"}
       </button>
@@ -98,12 +116,12 @@ export function PengukuranForm({
 export function HubungkanForm({ childId }: { childId: string }) {
   const [state, action, pending] = useActionState<SimpleState, FormData>(hubungkanOrtu, {});
   return (
-    <form action={action} className="space-y-2 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100">
+    <form action={action} className="space-y-2 glass p-4">
       <h2 className="text-base font-extrabold">Hubungkan ke akun orang tua</h2>
       <input type="hidden" name="child_id" value={childId} />
       <div className="flex gap-2">
         <input name="kode_ortu" placeholder="ID orang tua, mis. CR-0002" className={input} required />
-        <button disabled={pending} className="rounded-xl bg-kelor-700 px-4 font-bold text-white disabled:opacity-60">
+        <button disabled={pending} className="rounded-full bg-kelor-700 px-4 font-bold text-white disabled:opacity-60">
           Hubungkan
         </button>
       </div>
@@ -124,7 +142,7 @@ export function RiwayatChart({
 }) {
   const [tab, setTab] = useState<"tbu" | "bbu">("tbu");
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-kelor-100">
+    <div className="glass p-4">
       <div className="mb-2 flex gap-2">
         {(
           [

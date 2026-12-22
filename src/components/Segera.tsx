@@ -1,6 +1,6 @@
 export function Segera({ judul, isi }: { judul: string; isi: string }) {
   return (
-    <div className="rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-kelor-100">
+    <div className="glass p-6 text-center">
       <p className="text-4xl" aria-hidden>
         🚧
       </p>

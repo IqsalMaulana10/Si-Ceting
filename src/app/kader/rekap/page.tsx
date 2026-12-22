@@ -31,7 +31,7 @@ export default async function RekapPage({ searchParams }: { searchParams: Promis
       <RekapTable rows={rekap} />
       <a
         href={`/laporan/export${dusunId ? `?dusun=${dusunId}` : ""}`}
-        className="block rounded-2xl bg-kelor-700 px-4 py-4 text-center text-lg font-extrabold text-white shadow hover:bg-kelor-900"
+        className="block rounded-full bg-kelor-700 px-4 py-4 text-center text-lg font-extrabold text-white shadow hover:bg-kelor-900"
       >
         ⬇️ Unduh Excel
       </a>

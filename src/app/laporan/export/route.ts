@@ -6,6 +6,7 @@ import { prevalensi, rekapPerDusun } from "@/lib/rekap";
 import { todayWib } from "@/lib/pengukuran";
 import { ageInMonths } from "@/lib/who/zscore";
 import { STATUS_LABEL_UI } from "@/components/StatusBadge";
+import { klasifikasiLila, LILA_LABEL } from "@/lib/ukuran-pelengkap";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { StatusStunting } from "@/lib/who/zscore";
 
@@ -29,7 +30,7 @@ export async function GET(request: Request) {
   const db = await createClient();
   const { data: dusun } = await db.from("dusun").select("id,nama").order("nama");
   const nama = new Map((dusun ?? []).map((d) => [d.id, d.nama]));
-  const rows = await loadChildrenWithLatest(db, dusunId);
+  const rows = await loadChildrenWithLatest(db, dusunId, true);
   const rekap = rekapPerDusun(rows, dusun ?? []);
   const today = todayWib();
 
@@ -62,7 +63,7 @@ export async function GET(request: Request) {
   const s2 = wb.addWorksheet("Data Anak");
   const h2 = s2.addRow([
     "No", "Nama Anak", "JK", "Tgl Lahir", "Umur (bln)", "Dusun", "RT", "RW", "Nama Ibu",
-    "Tgl Ukur Terakhir", "BB (kg)", "TB/PB (cm)", "Z-score TB/U", "Status",
+    "Tgl Ukur Terakhir", "BB (kg)", "TB/PB (cm)", "LK (cm)", "LILA (cm)", "Status LILA", "Z-score TB/U", "Status",
   ]);
   h2.font = { bold: true };
   h2.eachCell((c) => {
@@ -86,16 +87,22 @@ export async function GET(request: Request) {
         latest?.tanggal_ukur ?? "",
         latest ? Number(latest.berat_kg) : "",
         latest ? Number(latest.tinggi_cm) : "",
+        latest?.lingkar_kepala_cm != null ? Number(latest.lingkar_kepala_cm) : "",
+        latest?.lila_cm != null ? Number(latest.lila_cm) : "",
+        (() => {
+          const k = latest ? klasifikasiLila(latest.lila_cm != null ? Number(latest.lila_cm) : null, latest.umur_bulan) : null;
+          return k ? LILA_LABEL[k] : "";
+        })(),
         latest?.z_tbu != null ? Number(latest.z_tbu) : "",
         status ? STATUS_LABEL_UI[status as StatusStunting] : "Belum diukur",
       ]);
       if (status && WARNA[status]) {
-        row.getCell(14).fill = { type: "pattern", pattern: "solid", fgColor: { argb: WARNA[status] } };
+        row.getCell(17).fill = { type: "pattern", pattern: "solid", fgColor: { argb: WARNA[status] } };
       }
     });
-  s2.columns.forEach((c, i) => (c.width = [5, 26, 5, 12, 11, 18, 5, 5, 22, 16, 9, 11, 13, 16][i] ?? 12));
+  s2.columns.forEach((c, i) => (c.width = [5, 26, 5, 12, 11, 18, 5, 5, 22, 16, 9, 11, 9, 10, 18, 13, 16][i] ?? 12));
   s2.views = [{ state: "frozen", ySplit: 1 }];
-  s2.autoFilter = { from: "A1", to: "N1" };
+  s2.autoFilter = { from: "A1", to: "Q1" };
 
   const buf = await wb.xlsx.writeBuffer();
   await createAdminClient()

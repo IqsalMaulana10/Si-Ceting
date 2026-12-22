@@ -1,4 +1,5 @@
 import type { StatusStunting } from "@/lib/who/zscore";
+import { LILA_LABEL, type LilaKategori } from "@/lib/ukuran-pelengkap";
 
 export const STATUS_LABEL_UI: Record<StatusStunting, string> = {
   normal: "Normal",
@@ -28,6 +29,18 @@ export function StatusBadge({ status }: { status: string | null | undefined }) {
       {STATUS_LABEL_UI[s]}
     </span>
   );
+}
+
+/** Penanda skrining LILA (data pelengkap, bukan status stunting). */
+export function LilaBadge({ kategori }: { kategori: LilaKategori | null | undefined }) {
+  if (!kategori) return null;
+  const cls =
+    kategori === "normal"
+      ? "bg-kelor-100 text-kelor-900"
+      : kategori === "gizi_kurang"
+        ? "bg-amber-100 text-amber-900"
+        : "bg-red-100 text-red-900";
+  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${cls}`}>{LILA_LABEL[kategori]}</span>;
 }
 
 export function umurLabel(bulan: number): string {

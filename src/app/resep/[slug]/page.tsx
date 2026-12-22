@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { AGE_GROUP_INFO, RECIPES, type AgeGroup } from "@/lib/mpasi-data";
 
@@ -25,11 +26,19 @@ export default async function ResepDetailPage({
       </Link>
 
       {/* Header Resep */}
-      <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-kelor-100">
+      <div className="glass overflow-hidden lg:grid lg:grid-cols-2">
+        <div className="relative aspect-[16/9] w-full bg-kelor-100 lg:aspect-auto lg:min-h-[24rem]">
+          <Image
+            src={r.foto}
+            alt={r.judul}
+            fill
+            priority
+            sizes="(min-width: 1024px) 576px, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="p-5 lg:p-8">
         <div className="flex items-start gap-4">
-          <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-kelor-100 text-4xl">
-            {r.ikon}
-          </div>
           <div>
             <div className="flex flex-wrap gap-1.5">
               {r.tags.map((t) => (
@@ -41,7 +50,7 @@ export default async function ResepDetailPage({
                 </span>
               ))}
             </div>
-            <h1 className="mt-1.5 text-xl font-extrabold text-neutral-900">
+            <h1 className="mt-1.5 text-xl font-extrabold text-neutral-900 lg:text-3xl">
               {r.judul}
             </h1>
             <p className="mt-1 text-sm text-neutral-600">{r.subjudul}</p>
@@ -79,10 +88,13 @@ export default async function ResepDetailPage({
             <p className="text-[10px] text-neutral-600">Masak {r.waktuMasakMenit} menit</p>
           </div>
         </div>
+        </div>
       </div>
 
+      <div className="space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
+      <div className="space-y-5">
       {/* Takaran & Tekstur per Kelompok Umur */}
-      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-kelor-100">
+      <section className="glass p-5">
         <h2 className="text-base font-extrabold text-kelor-900">
           📏 Panduan Takaran & Tekstur Sesuai Umur Anak
         </h2>
@@ -102,7 +114,7 @@ export default async function ResepDetailPage({
       </section>
 
       {/* Bahan-bahan */}
-      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-kelor-100">
+      <section className="glass p-5">
         <h2 className="text-base font-extrabold text-kelor-900">
           🧺 Bahan-Bahan ({r.porsi} Porsi)
         </h2>
@@ -128,8 +140,10 @@ export default async function ResepDetailPage({
         </ul>
       </section>
 
+      </div>
+      <div className="space-y-5">
       {/* Cara Memasak */}
-      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-kelor-100">
+      <section className="glass p-5">
         <h2 className="text-base font-extrabold text-kelor-900">
           👩‍🍳 Cara Memasak yang Benar (Menjaga Gizi)
         </h2>
@@ -149,6 +163,8 @@ export default async function ResepDetailPage({
       <div className="rounded-2xl border-2 border-jingga-500 bg-jingga-50 p-4 text-sm text-jingga-700">
         <p className="font-extrabold">💡 Mengapa Menu Ini Ampuh Cegah Stunting?</p>
         <p className="mt-1 text-xs leading-relaxed text-neutral-800">{r.tipsGizi}</p>
+      </div>
+      </div>
       </div>
     </div>
   );

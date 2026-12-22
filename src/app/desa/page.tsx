@@ -33,19 +33,19 @@ export default async function DashboardDesaPage() {
   return (
     <div className="space-y-6">
       {/* Header Desa */}
-      <div className="rounded-3xl bg-gradient-to-br from-kelor-900 to-kelor-700 p-6 text-white shadow-md">
+      <div className="glass-dark p-6 lg:p-8">
         <div className="flex items-center justify-between">
           <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur">
             Pantauan Pemerintah Desa
           </span>
           <span className="text-xs text-kelor-100">Desa Candirejo, Semanu</span>
         </div>
-        <h1 className="mt-3 text-2xl font-black">Dashboard Pemantauan Stunting</h1>
+        <h1 className="mt-3 text-2xl font-black lg:text-4xl">Dashboard Pemantauan Stunting</h1>
         <p className="mt-1 text-sm text-kelor-100">
           Data riil perkembangan gizi & tumbuh kembang balita lintas 20 dusun Candirejo.
         </p>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:mt-7 lg:gap-4 lg:[&>div]:p-5 lg:[&_p.text-2xl]:text-4xl">
           <div className="rounded-2xl bg-white/10 p-3 backdrop-blur">
             <p className="text-xs text-kelor-200">Total Balita</p>
             <p className="text-2xl font-black">{totalAnak}</p>
@@ -112,7 +112,7 @@ export default async function DashboardDesaPage() {
           </div>
           <a
             href="/laporan/export"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-kelor-700 px-4 py-2 text-sm font-bold text-white shadow hover:bg-kelor-800"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-kelor-700 px-4 py-2 text-sm font-bold text-white shadow hover:bg-kelor-800"
           >
             <span>📊</span> Unduh Laporan Excel Desa
           </a>
@@ -122,10 +122,10 @@ export default async function DashboardDesaPage() {
       </section>
 
       {/* Navigasi cepat Perangkat Desa */}
-      <section className="grid grid-cols-2 gap-3">
+      <section className="grid grid-cols-2 gap-3 lg:gap-4">
         <Link
           href="/kader/anak"
-          className="rounded-2xl bg-white p-4 text-center shadow-sm ring-1 ring-neutral-200 hover:ring-kelor-500"
+          className="glass p-4 text-center hover:ring-kelor-500"
         >
           <span className="text-2xl">📋</span>
           <p className="mt-1 font-bold text-neutral-900">Rincian Data Anak</p>
@@ -133,7 +133,7 @@ export default async function DashboardDesaPage() {
         </Link>
         <Link
           href="/admin"
-          className="rounded-2xl bg-white p-4 text-center shadow-sm ring-1 ring-neutral-200 hover:ring-kelor-500"
+          className="glass p-4 text-center hover:ring-kelor-500"
         >
           <span className="text-2xl">👥</span>
           <p className="mt-1 font-bold text-neutral-900">Kelola Akun</p>

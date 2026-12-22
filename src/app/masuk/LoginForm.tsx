@@ -4,12 +4,12 @@ import { useActionState } from "react";
 import { login, type LoginState } from "./actions";
 
 const input =
-  "w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-base outline-none focus:border-kelor-700 focus:ring-2 focus:ring-kelor-200";
+  "w-full rounded-xl border border-kelor-200 bg-white/80 px-4 py-3 text-base outline-none focus:border-kelor-700 focus:ring-2 focus:ring-kelor-200";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState<LoginState, FormData>(login, {});
   return (
-    <form action={action} className="space-y-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-kelor-100">
+    <form action={action} className="space-y-4 glass p-5">
       <div>
         <label htmlFor="kode" className="mb-1 block text-sm font-semibold text-neutral-700">
           ID Pengguna
@@ -61,7 +61,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-2xl bg-kelor-700 px-4 py-4 text-lg font-extrabold text-white shadow hover:bg-kelor-900 disabled:opacity-60"
+        className="btn-lime w-full px-4 py-4 text-lg disabled:opacity-60"
       >
         {pending ? "Memeriksa..." : "Masuk"}
       </button>

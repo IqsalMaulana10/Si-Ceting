@@ -32,7 +32,7 @@ export interface RiwayatAbsensiItem {
 }
 
 const inputCls =
-  "w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-kelor-700";
+  "w-full rounded-xl border border-kelor-200 bg-white/80 px-3 py-2.5 text-sm outline-none focus:border-kelor-700";
 
 function formatTanggalLengkap(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
@@ -142,7 +142,7 @@ export function PosyanduClient({
     <div className="space-y-5">
       {/* Navigasi Tab (Khusus Kader/Bidan/Desa/Admin muncul tab Absensi & Kelola Jadwal) */}
       {isStaff && (
-        <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-kelor-100">
+        <div className="grid grid-cols-3 gap-1.5 glass p-1.5">
           <button
             type="button"
             onClick={() => setTab("jadwal")}
@@ -187,7 +187,7 @@ export function PosyanduClient({
               value={filterDusun}
               onChange={(e) => setFilterDusun(e.target.value)}
               aria-label="Filter dusun"
-              className="rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm font-semibold"
+              className="rounded-xl border border-kelor-200 bg-white/80 px-3.5 py-2.5 text-sm font-semibold"
             >
               <option value="">Semua 20 Dusun Candirejo</option>
               {DUSUN.map((d) => (
@@ -201,7 +201,7 @@ export function PosyanduClient({
             </p>
           </div>
 
-          <div className="grid gap-3">
+          <div className="grid gap-3 lg:grid-cols-2">
             {visibleSchedules.map((s, idx) => {
               const tglLabel = formatTanggalLengkap(s.tanggal);
               const waUrl = buildWaReminderUrl(s, tglLabel);
@@ -257,7 +257,7 @@ export function PosyanduClient({
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-kelor-700 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-kelor-900"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-kelor-700 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-kelor-900"
                     >
                       <span>📲</span> Kirim Reminder WhatsApp
                     </a>
@@ -272,7 +272,7 @@ export function PosyanduClient({
       {/* TAB 2: ABSENSI DIGITAL KADER */}
       {tab === "absensi" && isStaff && (
         <div className="space-y-5">
-          <div className="space-y-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-kelor-100">
+          <div className="space-y-4 glass p-5">
             <div>
               <h2 className="text-lg font-extrabold text-kelor-900">
                 📋 Absensi Digital Posyandu Nyawiji
@@ -424,14 +424,14 @@ export function PosyanduClient({
               type="button"
               onClick={submitAbsensi}
               disabled={pendingAbsen}
-              className="w-full rounded-xl bg-kelor-700 py-3 text-sm font-extrabold text-white shadow hover:bg-kelor-900 disabled:opacity-50"
+              className="w-full rounded-full bg-kelor-700 py-3 text-sm font-extrabold text-white shadow hover:bg-kelor-900 disabled:opacity-50"
             >
               {pendingAbsen ? "Menyimpan..." : "Simpan Absensi Digital Posyandu"}
             </button>
           </div>
 
           {/* Riwayat Absensi Tersimpan */}
-          <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-kelor-100">
+          <div className="glass p-5">
             <h3 className="text-base font-extrabold text-kelor-900">
               Riwayat Absensi Posyandu Tersimpan ({riwayatAbsensi.length})
             </h3>
@@ -466,7 +466,7 @@ export function PosyanduClient({
       {tab === "kelola" && isStaff && (
         <form
           action={jadwalAction}
-          className="space-y-3 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-kelor-100"
+          className="space-y-3 glass p-5"
         >
           <h2 className="text-lg font-extrabold text-kelor-900">
             ⚙️ Perbarui Jadwal Posyandu Dusun
@@ -564,7 +564,7 @@ export function PosyanduClient({
           <button
             type="submit"
             disabled={pendingJadwal}
-            className="w-full rounded-xl bg-kelor-700 py-3 text-sm font-extrabold text-white shadow hover:bg-kelor-900 disabled:opacity-50"
+            className="w-full rounded-full bg-kelor-700 py-3 text-sm font-extrabold text-white shadow hover:bg-kelor-900 disabled:opacity-50"
           >
             {pendingJadwal ? "Menyimpan..." : "Simpan Jadwal Posyandu"}
           </button>

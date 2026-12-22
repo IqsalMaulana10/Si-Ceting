@@ -35,4 +35,7 @@ export interface LatestRow {
   tinggi_cm: number;
   z_tbu: number | null;
   status: string | null;
+  /** Hanya terisi bila diminta (loadChildrenWithLatest dengan pelengkap = true). */
+  lingkar_kepala_cm?: number | null;
+  lila_cm?: number | null;
 }

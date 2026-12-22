@@ -9,7 +9,7 @@ export default async function AkunPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-extrabold text-kelor-900">Akun Saya</h1>
-      <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-kelor-100">
+      <div className="glass p-5">
         <p className="text-lg font-extrabold">{user.nama}</p>
         <p className="text-sm text-neutral-600">
           {ROLE_LABEL[user.role]} · ID <span className="font-mono font-bold">{user.kode}</span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   AGE_GROUP_INFO,
@@ -85,7 +86,7 @@ export function ResepClient() {
           value={cari}
           onChange={(e) => setCari(e.target.value)}
           placeholder="Cari bahan: kelor, lele, telur, tempe..."
-          className="w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-kelor-700"
+          className="w-full rounded-xl border border-kelor-200 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-kelor-700"
         />
         <div className="flex gap-1.5">
           {[
@@ -110,7 +111,7 @@ export function ResepClient() {
       </div>
 
       {/* Daftar Kartu Resep */}
-      <div className="grid gap-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((r) => (
           <RecipeCard key={r.slug} recipe={r} selectedAge={usia === "semua" ? null : usia} />
         ))}
@@ -134,12 +135,18 @@ function RecipeCard({
   return (
     <Link
       href={`/resep/${recipe.slug}`}
-      className="block rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 transition hover:ring-kelor-500"
+      className="glass block overflow-hidden"
     >
-      <div className="flex items-start gap-3.5">
-        <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-kelor-100 text-3xl">
-          {recipe.ikon}
-        </div>
+      <div className="relative aspect-[16/10] w-full bg-kelor-100">
+        <Image
+          src={recipe.foto}
+          alt={recipe.judul}
+          fill
+          sizes="(min-width: 640px) 400px, 100vw"
+          className="object-cover"
+        />
+      </div>
+      <div className="p-4">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="rounded-full bg-kelor-100 px-2.5 py-0.5 text-[11px] font-bold text-kelor-900">

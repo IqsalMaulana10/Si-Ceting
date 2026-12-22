@@ -32,7 +32,7 @@ export default async function AdminPage() {
           {(akun ?? []).map((a) => (
             <li
               key={a.id}
-              className={`rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 ${a.aktif ? "" : "opacity-60"}`}
+              className={`glass p-4 ${a.aktif ? "" : "opacity-60"}`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>

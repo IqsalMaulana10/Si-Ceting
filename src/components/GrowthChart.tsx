@@ -68,7 +68,7 @@ export function GrowthChart({ indicator, sex, points }: Props) {
           <Legend wrapperStyle={{ fontSize: 11, paddingTop: 8 }} />
           <Line dataKey="sd3neg" name="-3 SD" stroke="#c62828" dot={false} strokeWidth={1.5} />
           <Line dataKey="sd2neg" name="-2 SD" stroke="#ef6c00" dot={false} strokeWidth={1.5} />
-          <Line dataKey="median" name="Median" stroke="#2e7d32" dot={false} strokeWidth={2} />
+          <Line dataKey="median" name="Median" stroke="#3f7a2e" dot={false} strokeWidth={2} />
           <Line dataKey="sd2" name="+2 SD" stroke="#ef6c00" dot={false} strokeDasharray="4 3" legendType="none" />
           <Line dataKey="sd3" name="+3 SD" stroke="#c62828" dot={false} strokeDasharray="4 3" legendType="none" />
           <Scatter

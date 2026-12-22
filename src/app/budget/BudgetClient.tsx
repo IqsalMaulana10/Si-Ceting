@@ -72,9 +72,9 @@ export function BudgetClient() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 lg:grid lg:grid-cols-[26rem_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0 lg:[&>*:not(:first-child)]:col-start-2">
       {/* Panel Input Kalkulator */}
-      <div className="space-y-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-kelor-100">
+      <div className="space-y-4 glass p-5 lg:sticky lg:top-24 lg:row-span-2 lg:row-start-1">
         {/* 1. Pilih Budget */}
         <div>
           <label className="block text-sm font-extrabold text-neutral-900">
@@ -207,7 +207,7 @@ export function BudgetClient() {
       )}
 
       {/* Daftar Hasil Kalkulasi per Menu */}
-      <div className="space-y-3">
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 [&>h2]:lg:col-span-2">
         <h2 className="text-base font-extrabold text-neutral-900">
           Pilihan Menu Sesuai Budget ({rekomendasiMasuk.length} menu cukup,{" "}
           {calculated.length - rekomendasiMasuk.length} di atas budget)
@@ -280,7 +280,7 @@ export function BudgetClient() {
               </span>
               <Link
                 href={`/resep/${item.recipe.slug}`}
-                className="rounded-xl bg-kelor-700 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-kelor-900"
+                className="rounded-full bg-kelor-700 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-kelor-900"
               >
                 Lihat Cara Masak →
               </Link>

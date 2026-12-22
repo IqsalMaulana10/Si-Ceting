@@ -15,7 +15,7 @@ export function RekapTable({ rows }: { rows: RekapDusun[] }) {
   const th = "py-2 pr-2 text-right font-semibold";
   const td = "py-2 pr-2 text-right tabular-nums";
   return (
-    <div className="overflow-x-auto rounded-2xl bg-white p-3 shadow-sm ring-1 ring-kelor-100">
+    <div className="overflow-x-auto glass p-3">
       <table className="w-full min-w-[460px] text-sm">
         <thead>
           <tr className="border-b border-neutral-200 text-neutral-500">

@@ -44,9 +44,9 @@ export default async function KaderHome({ searchParams }: { searchParams: Promis
         </Suspense>
       )}
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {kartu.map((k) => (
-          <div key={k.label} className="rounded-2xl bg-white p-4 text-center shadow-sm ring-1 ring-neutral-100">
+          <div key={k.label} className="glass p-4 text-center">
             <p className={`text-3xl font-extrabold ${k.c}`}>{k.v}</p>
             <p className="text-sm text-neutral-600">{k.label}</p>
           </div>
@@ -56,12 +56,12 @@ export default async function KaderHome({ searchParams }: { searchParams: Promis
         {r.total - r.diukur} anak belum pernah diukur. Status berdasarkan pengukuran terakhir tiap anak.
       </p>
 
-      <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-kelor-100">
+      <section className="glass p-4">
         <h2 className="mb-2 text-lg font-extrabold text-kelor-900">Perlu perhatian ({perhatian.length})</h2>
         {perhatian.length === 0 ? (
           <p className="text-sm text-neutral-500">Tidak ada anak berstatus waspada atau stunting.</p>
         ) : (
-          <ul className="divide-y divide-neutral-100">
+          <ul className="divide-y divide-neutral-100 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:divide-y-0 lg:[&>li]:border-b lg:[&>li]:border-neutral-100">
             {perhatian.slice(0, 20).map(({ child, latest }) => (
               <li key={child.id}>
                 <Link href={`/anak/${child.id}`} className="flex items-center justify-between gap-2 py-2.5">

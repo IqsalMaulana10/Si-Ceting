@@ -45,19 +45,19 @@ export default async function DataAnak({
           name="q"
           defaultValue={sp.q ?? ""}
           placeholder="Cari nama anak atau ibu"
-          className="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-base"
+          className="w-full rounded-xl border border-kelor-200 bg-white/80 px-3 py-2.5 text-base"
         />
-        <button className="rounded-xl bg-kelor-700 px-4 font-bold text-white">Cari</button>
+        <button className="rounded-full bg-kelor-700 px-4 font-bold text-white">Cari</button>
       </form>
 
       <TambahAnakForm dusun={dusun ?? []} dusunTerkunci={user.role === "kader" ? user.dusunId : null} today={today} />
 
-      <ul className="space-y-2">
+      <ul className="grid gap-2 lg:grid-cols-2">
         {rows.map(({ child, latest }) => (
           <li key={child.id}>
             <Link
               href={`/anak/${child.id}`}
-              className="flex items-center justify-between gap-2 rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-neutral-100 hover:ring-kelor-200"
+              className="flex items-center justify-between gap-2 glass p-3.5 hover:ring-kelor-200"
             >
               <span>
                 <span className="block font-bold">

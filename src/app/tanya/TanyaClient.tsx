@@ -24,7 +24,7 @@ export interface ThreadKonsultasi {
 }
 
 const inputCls =
-  "w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-kelor-700";
+  "w-full rounded-xl border border-kelor-200 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-kelor-700";
 
 export function TanyaClient({
   threads,
@@ -69,7 +69,7 @@ export function TanyaClient({
   return (
     <div className="space-y-5">
       {/* Tab Switcher */}
-      <div className="grid grid-cols-2 gap-2 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-kelor-100">
+      <div className="grid grid-cols-2 gap-2 glass p-1.5">
         <button
           type="button"
           onClick={() => setTab("faq")}
@@ -127,7 +127,7 @@ export function TanyaClient({
             <button
               type="button"
               onClick={() => setTab("konsultasi")}
-              className="mt-2 rounded-xl bg-kelor-700 px-4 py-2 text-xs font-extrabold text-white"
+              className="mt-2 rounded-full bg-kelor-700 px-4 py-2 text-xs font-extrabold text-white"
             >
               Tulis Pertanyaan ke Kader / Bidan Desa →
             </button>
@@ -141,7 +141,7 @@ export function TanyaClient({
           {/* Form Kirim Pertanyaan ke Papan Konsultasi Aplikasi */}
           <form
             action={tanyaAction}
-            className="space-y-3 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-kelor-100"
+            className="space-y-3 glass p-5"
           >
             <h2 className="text-base font-extrabold text-kelor-900">
               ✍️ Kirim Pertanyaan ke Kader / Bidan Desa
@@ -227,7 +227,7 @@ export function TanyaClient({
               <button
                 type="submit"
                 disabled={pendingTanya}
-                className="flex-1 rounded-xl bg-kelor-700 py-3 text-sm font-extrabold text-white shadow hover:bg-kelor-900 disabled:opacity-50"
+                className="flex-1 rounded-full bg-kelor-700 py-3 text-sm font-extrabold text-white shadow hover:bg-kelor-900 disabled:opacity-50"
               >
                 {pendingTanya ? "Mengirim..." : "Kirim ke Papan Konsultasi"}
               </button>
@@ -235,7 +235,7 @@ export function TanyaClient({
                 href={waKonsultasiUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-jingga-500 px-4 py-3 text-xs font-extrabold text-white shadow hover:bg-jingga-700"
+                className="btn-lime px-4 py-3 text-xs"
               >
                 <span>📲</span> Chat via WhatsApp
               </a>
@@ -250,7 +250,7 @@ export function TanyaClient({
             {threads.map((t) => (
               <div
                 key={t.id}
-                className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"
+                className="glass p-4"
               >
                 <div className="flex items-center justify-between text-xs text-neutral-500">
                   <span className="font-bold text-kelor-900">
@@ -291,7 +291,7 @@ function FaqAccordion({ item }: { item: FaqItem }) {
   return (
     <details
       open
-      className="group rounded-2xl bg-white p-4 shadow-sm ring-1 ring-kelor-100"
+      className="group glass p-4"
     >
       <summary className="cursor-pointer list-none">
         <span className="inline-block rounded-full bg-kelor-100 px-2.5 py-0.5 text-[10px] font-bold text-kelor-900">
@@ -335,7 +335,7 @@ function ReplyBox({ questionId }: { questionId: number }) {
         <button
           type="submit"
           disabled={pending}
-          className="shrink-0 rounded-xl bg-kelor-700 px-3.5 py-1.5 text-xs font-extrabold text-white"
+          className="shrink-0 rounded-full bg-kelor-700 px-3.5 py-1.5 text-xs font-extrabold text-white"
         >
           {pending ? "..." : "Balas"}
         </button>

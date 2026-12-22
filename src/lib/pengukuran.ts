@@ -3,6 +3,14 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type { CurrentUser } from "@/lib/auth";
 import { audit } from "@/lib/accounts";
 import { assess, type MeasureMethod, type Sex } from "@/lib/who/zscore";
+import {
+  klasifikasiLila,
+  LILA_MAX,
+  LILA_MIN,
+  LK_MAX,
+  LK_MIN,
+  type LilaKategori,
+} from "@/lib/ukuran-pelengkap";
 
 export interface MeasureInput {
   childId: string;
@@ -10,6 +18,9 @@ export interface MeasureInput {
   beratKg: number;
   tinggiCm: number;
   cara: MeasureMethod;
+  /** Opsional, data pelengkap (tidak mempengaruhi status stunting). */
+  lingkarKepalaCm?: number | null;
+  lilaCm?: number | null;
 }
 
 export interface MeasureResult {
@@ -18,6 +29,7 @@ export interface MeasureResult {
   status?: string;
   zTbu?: number | null;
   ageMonths?: number;
+  lila?: LilaKategori | null;
 }
 
 /** Tanggal hari ini di zona waktu WIB (YYYY-MM-DD). */
@@ -43,6 +55,15 @@ export async function saveMeasurement(user: CurrentUser, i: MeasureInput): Promi
   if (!(berat > 0 && berat < 40)) return { ok: false, error: "Berat badan tidak wajar (0-40 kg)." };
   if (!(tinggi > 20 && tinggi < 150)) return { ok: false, error: "Tinggi badan tidak wajar (20-150 cm)." };
   if (i.cara !== "berbaring" && i.cara !== "berdiri") return { ok: false, error: "Cara ukur tidak valid." };
+
+  const lk = i.lingkarKepalaCm ?? null;
+  const lila = i.lilaCm ?? null;
+  if (lk !== null && !(Number.isFinite(lk) && lk >= LK_MIN && lk <= LK_MAX)) {
+    return { ok: false, error: `Lingkar kepala tidak wajar (${LK_MIN}-${LK_MAX} cm).` };
+  }
+  if (lila !== null && !(Number.isFinite(lila) && lila >= LILA_MIN && lila <= LILA_MAX)) {
+    return { ok: false, error: `LILA tidak wajar (${LILA_MIN}-${LILA_MAX} cm).` };
+  }
 
   const db = createAdminClient();
   const { data: child } = await db
@@ -101,13 +122,30 @@ export async function saveMeasurement(user: CurrentUser, i: MeasureInput): Promi
       kategori_bbu: r.bbu,
       kategori_bbtb: r.bbtb,
       status: r.status,
+      // Hanya dikirim bila diisi, supaya pengukuran biasa tetap jalan dan nilai lama tidak terhapus.
+      ...(lk !== null ? { lingkar_kepala_cm: round1(lk) } : {}),
+      ...(lila !== null ? { lila_cm: round1(lila) } : {}),
       sumber,
       diinput_oleh: user.id,
     },
     { onConflict: "child_id,tanggal_ukur" },
   );
-  if (error) return { ok: false, error: `Gagal menyimpan: ${error.message}` };
+  if (error) {
+    if (/lingkar_kepala_cm|lila_cm/.test(error.message)) {
+      return {
+        ok: false,
+        error: "Kolom LK/LILA belum ada di database. Minta admin menjalankan migrasi 0003_lk_lila.sql di Supabase, atau kosongkan LK dan LILA dulu.",
+      };
+    }
+    return { ok: false, error: `Gagal menyimpan: ${error.message}` };
+  }
 
   await audit(user.id, "simpan_pengukuran", child.id, { tanggal: i.tanggal, sumber });
-  return { ok: true, status: r.status, zTbu: r.zTbu, ageMonths: r.ageMonths };
+  return {
+    ok: true,
+    status: r.status,
+    zTbu: r.zTbu,
+    ageMonths: r.ageMonths,
+    lila: lila !== null ? klasifikasiLila(round1(lila), r.ageMonths) : null,
+  };
 }

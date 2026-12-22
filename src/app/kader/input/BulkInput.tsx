@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { simpanBanyak, type BulkRow } from "@/app/actions";
-import { StatusBadge, umurLabel } from "@/components/StatusBadge";
+import { LilaBadge, StatusBadge, umurLabel } from "@/components/StatusBadge";
 import { ageInMonths, expectedMethod } from "@/lib/who/zscore";
 import type { MeasureResult } from "@/lib/pengukuran";
 
@@ -15,11 +15,11 @@ export interface BulkChild {
 }
 
 const cell =
-  "w-full rounded-lg border border-neutral-300 bg-white px-2 py-2 text-base outline-none focus:border-kelor-700";
+  "w-full rounded-lg border border-kelor-200 bg-white/80 px-2 py-2 text-base outline-none focus:border-kelor-700";
 
 export function BulkInput({ anak, today }: { anak: BulkChild[]; today: string }) {
   const [tanggal, setTanggal] = useState(today);
-  const [vals, setVals] = useState<Record<string, { bb: string; tb: string }>>({});
+  const [vals, setVals] = useState<Record<string, { bb: string; tb: string; lk: string; lila: string }>>({});
   const [hasil, setHasil] = useState<Record<string, MeasureResult>>({});
   const [pesan, setPesan] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -29,8 +29,11 @@ export function BulkInput({ anak, today }: { anak: BulkChild[]; today: string })
     [anak, vals],
   );
 
-  const set = (id: string, k: "bb" | "tb", v: string) => {
-    setVals((s) => ({ ...s, [id]: { bb: s[id]?.bb ?? "", tb: s[id]?.tb ?? "", [k]: v } }));
+  const set = (id: string, k: "bb" | "tb" | "lk" | "lila", v: string) => {
+    setVals((s) => ({
+      ...s,
+      [id]: { bb: s[id]?.bb ?? "", tb: s[id]?.tb ?? "", lk: s[id]?.lk ?? "", lila: s[id]?.lila ?? "", [k]: v },
+    }));
     setHasil((h) => {
       if (!h[id]) return h;
       const { [id]: _drop, ...rest } = h;
@@ -41,6 +44,20 @@ export function BulkInput({ anak, today }: { anak: BulkChild[]; today: string })
 
   const simpan = () => {
     setPesan(null);
+    // LK/LILA opsional: kosong -> null, bukan angka -> tolak sebelum dikirim.
+    const opt = (s: string | undefined) => {
+      const t = (s ?? "").trim();
+      return t === "" ? null : parseFloat(t.replace(",", "."));
+    };
+    const bukanAngka = filled.some((a) => {
+      const lk = opt(vals[a.id]?.lk);
+      const la = opt(vals[a.id]?.lila);
+      return (lk !== null && !Number.isFinite(lk)) || (la !== null && !Number.isFinite(la));
+    });
+    if (bukanAngka) {
+      setPesan("LK dan LILA harus berupa angka (atau dikosongkan).");
+      return;
+    }
     const rows: BulkRow[] = filled.map((a) => {
       const age = ageInMonths(a.lahir, tanggal);
       return {
@@ -48,6 +65,8 @@ export function BulkInput({ anak, today }: { anak: BulkChild[]; today: string })
         beratKg: parseFloat(vals[a.id].bb.replace(",", ".")),
         tinggiCm: parseFloat(vals[a.id].tb.replace(",", ".")),
         cara: Number.isFinite(age) && age >= 0 ? expectedMethod(age) : "berdiri",
+        lkCm: opt(vals[a.id].lk),
+        lilaCm: opt(vals[a.id].lila),
       };
     });
     start(async () => {
@@ -71,7 +90,7 @@ export function BulkInput({ anak, today }: { anak: BulkChild[]; today: string })
 
   return (
     <div className="space-y-3">
-      <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-kelor-100">
+      <div className="glass p-4">
         <label htmlFor="tgl" className="mb-1 block text-sm font-semibold text-neutral-700">
           Tanggal posyandu / pengukuran
         </label>
@@ -84,12 +103,13 @@ export function BulkInput({ anak, today }: { anak: BulkChild[]; today: string })
           className={cell}
         />
         <p className="mt-2 text-xs text-neutral-500">
-          Isi berat (kg) dan tinggi (cm) anak yang hadir saja. Baris kosong dilewati. Cara ukur
-          otomatis: &lt; 24 bulan berbaring, 24 bulan ke atas berdiri.
+          Isi berat (kg) dan tinggi (cm) anak yang hadir saja. Baris kosong dilewati. LK dan LILA (cm)
+          boleh dikosongkan; LILA dinilai untuk usia 6-59 bulan. Cara ukur otomatis: &lt; 24 bulan
+          berbaring, 24 bulan ke atas berdiri.
         </p>
       </div>
 
-      <ul className="space-y-2">
+      <ul className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
         {anak.map((a) => {
           const age = ageInMonths(a.lahir, tanggal);
           const r = hasil[a.id];
@@ -126,12 +146,34 @@ export function BulkInput({ anak, today }: { anak: BulkChild[]; today: string })
                   onChange={(e) => set(a.id, "tb", e.target.value)}
                   className={cell}
                 />
+                <input
+                  inputMode="decimal"
+                  placeholder="LK (cm) opsional"
+                  aria-label={`Lingkar kepala ${a.nama}`}
+                  value={vals[a.id]?.lk ?? ""}
+                  onChange={(e) => set(a.id, "lk", e.target.value)}
+                  className={cell}
+                />
+                <input
+                  inputMode="decimal"
+                  placeholder="LILA (cm) opsional"
+                  aria-label={`LILA ${a.nama}`}
+                  value={vals[a.id]?.lila ?? ""}
+                  onChange={(e) => set(a.id, "lila", e.target.value)}
+                  className={cell}
+                />
               </div>
               {r && (
                 <p className={`mt-2 text-sm ${r.ok ? "text-kelor-900" : "text-red-700"}`}>
                   {r.ok ? (
                     <>
                       ✓ Tersimpan <StatusBadge status={r.status} /> (z {r.zTbu})
+                      {r.lila && r.lila !== "normal" && (
+                        <>
+                          {" "}
+                          <LilaBadge kategori={r.lila} />
+                        </>
+                      )}
                     </>
                   ) : (
                     `✗ ${r.error}`
@@ -141,15 +183,15 @@ export function BulkInput({ anak, today }: { anak: BulkChild[]; today: string })
             </li>
           );
         })}
-        {anak.length === 0 && <li className="text-sm text-neutral-500">Belum ada anak terdaftar di dusun ini.</li>}
+        {anak.length === 0 && <li className="text-sm lg:col-span-2 text-neutral-500">Belum ada anak terdaftar di dusun ini.</li>}
       </ul>
 
-      <div className="sticky bottom-20 z-10 space-y-2 rounded-2xl bg-white/95 p-3 shadow-lg ring-1 ring-kelor-100 backdrop-blur">
+      <div className="sticky bottom-20 z-10 lg:bottom-4 space-y-2 rounded-2xl bg-white/95 p-3 shadow-lg ring-1 ring-kelor-100 backdrop-blur">
         {pesan && <p className="text-sm font-semibold text-kelor-900">{pesan}</p>}
         <button
           onClick={simpan}
           disabled={pending || filled.length === 0}
-          className="w-full rounded-xl bg-kelor-700 px-4 py-3.5 text-lg font-extrabold text-white disabled:opacity-50"
+          className="w-full rounded-full bg-kelor-700 px-4 py-3.5 text-lg font-extrabold text-white disabled:opacity-50"
         >
           {pending ? "Menyimpan..." : `Simpan ${filled.length} anak`}
         </button>

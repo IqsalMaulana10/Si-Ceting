@@ -5,7 +5,7 @@ import { buatAkun, resetAkun, type AkunState } from "./actions";
 import { ROLE_LABEL, type Role } from "@/lib/auth-shared";
 
 const input =
-  "w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-base outline-none focus:border-kelor-700 focus:ring-2 focus:ring-kelor-200";
+  "w-full rounded-xl border border-kelor-200 bg-white/80 px-3 py-2.5 text-base outline-none focus:border-kelor-700 focus:ring-2 focus:ring-kelor-200";
 
 function KredensialCard({ ok }: { ok: NonNullable<AkunState["ok"]> }) {
   const [copied, setCopied] = useState(false);
@@ -35,7 +35,7 @@ function KredensialCard({ ok }: { ok: NonNullable<AkunState["ok"]> }) {
           await navigator.clipboard.writeText(pesan);
           setCopied(true);
         }}
-        className="rounded-xl bg-kelor-700 px-4 py-2 text-sm font-bold text-white"
+        className="rounded-full bg-kelor-700 px-4 py-2 text-sm font-bold text-white"
       >
         {copied ? "Tersalin ✓" : "Salin pesan untuk WhatsApp"}
       </button>
@@ -49,7 +49,7 @@ export function BuatAkunForm({ dusun }: { dusun: { id: number; nama: string }[] 
   const perluDusun = role === "warga" || role === "kader";
   return (
     <div className="space-y-3">
-      <form action={action} className="space-y-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-kelor-100">
+      <form action={action} className="space-y-3 glass p-4">
         <h2 className="text-lg font-extrabold text-kelor-900">Buat akun baru</h2>
         <input name="nama" placeholder="Nama lengkap (sesuai KTP/KK)" className={input} required minLength={3} />
         <div className="grid grid-cols-2 gap-3">
@@ -82,7 +82,7 @@ export function BuatAkunForm({ dusun }: { dusun: { id: number; nama: string }[] 
         )}
         <button
           disabled={pending}
-          className="w-full rounded-xl bg-kelor-700 px-4 py-3 font-extrabold text-white disabled:opacity-60"
+          className="w-full rounded-full bg-kelor-700 px-4 py-3 font-extrabold text-white disabled:opacity-60"
         >
           {pending ? "Membuat..." : "Buat akun"}
         </button>

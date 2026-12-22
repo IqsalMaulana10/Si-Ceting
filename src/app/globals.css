@@ -1,42 +1,176 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f2;
-  --foreground: #1f2a1f;
+  --background: #f4fffa;
+  --foreground: #0f2e22;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-body), system-ui, sans-serif;
 
-  /* Warna utama Si Ceting: hijau daun kelor + oranye hangat */
-  --color-kelor-50: #eef7ee;
-  --color-kelor-100: #d7ecd8;
-  --color-kelor-200: #b0d9b3;
-  --color-kelor-500: #43a047;
-  --color-kelor-700: #2e7d32;
-  --color-kelor-900: #1b5e20;
+  /* Palet Si Ceting (referensi "Mata fechada"): #F4FFFA #C9F0D6 #B6E33B #3F7A2E #0F2E22 */
+  --color-kelor-50: #f4fffa;
+  --color-kelor-100: #c9f0d6;
+  --color-kelor-200: #a9dfbd;
+  --color-kelor-500: #5aa046;
+  --color-kelor-700: #3f7a2e;
+  --color-kelor-900: #0f2e22;
+  --color-lime: #b6e33b;
+  --color-lime-soft: #e4f5a6;
+
+  /* Aksen hangat tetap dipakai untuk status "perhatian" & harga */
   --color-jingga-50: #fff4e5;
-  --color-jingga-100: #ffe3bf;
+  --color-jingga-100: #ffe8c7;
   --color-jingga-500: #f59e0b;
-  --color-jingga-700: #b45309;
-  --color-krem: #faf8f2;
+  --color-jingga-700: #a24a07;
+  --color-krem: #f4fffa;
 
   /* Status gizi */
-  --color-status-normal: #2e7d32;
+  --color-status-normal: #3f7a2e;
   --color-status-waspada: #f9a825;
   --color-status-stunting: #ef6c00;
   --color-status-berat: #c62828;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  background-color: #f4fffa;
+  background-image:
+    radial-gradient(60rem 40rem at -10% -10%, rgb(182 227 59 / 0.32), transparent 60%),
+    radial-gradient(55rem 45rem at 110% 5%, rgb(201 240 214 / 0.95), transparent 60%),
+    radial-gradient(50rem 40rem at 50% 115%, rgb(63 122 46 / 0.22), transparent 60%);
+  background-attachment: fixed;
 }
 
-/* Ruang aman untuk bottom nav di HP */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: #b6e33b;
+  color: #0f2e22;
+}
+
+/* ---------- Komponen desain (tanpa layer agar menang atas utilitas) ---------- */
+
+/* Kartu kaca lembut */
+.glass {
+  background: rgb(255 255 255 / 0.66);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 12px 32px -16px rgb(15 46 34 / 0.28);
+}
+a.glass,
+button.glass {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+a.glass:hover,
+button.glass:hover {
+  transform: translateY(-2px);
+  background: rgb(255 255 255 / 0.85);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 18px 36px -16px rgb(15 46 34 / 0.38);
+}
+
+/* Kartu kaca gelap (hijau hutan) */
+.glass-dark {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(22rem 14rem at 90% -10%, rgb(182 227 59 / 0.45), transparent 60%),
+    linear-gradient(145deg, #0f2e22 0%, #1d4a35 100%);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1.75rem;
+  box-shadow: 0 22px 40px -22px rgb(15 46 34 / 0.7);
+}
+
+/* Tombol utama berwarna lime */
+.btn-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #b6e33b;
+  color: #0f2e22;
+  font-weight: 800;
+  border-radius: 999px;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.55) inset,
+    0 10px 22px -10px rgb(100 140 10 / 0.7);
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+.btn-lime:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Tombol gelap berbentuk pil */
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #0f2e22;
+  color: #fff;
+  font-weight: 800;
+  border-radius: 999px;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+.btn-dark:hover {
+  transform: translateY(-1px);
+  background: #1d4a35;
+}
+
+/* Kolom isian */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background-color: rgb(255 255 255 / 0.8);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgb(182 227 59 / 0.5);
+}
+
+/* Tabel */
+table {
+  border-collapse: separate;
+}
+
+/* Ruang aman untuk dock navigasi bawah */
 .safe-bottom {
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .safe-bottom {
+    padding-bottom: 3rem; /* dock bawah disembunyikan di desktop */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }

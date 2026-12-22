@@ -1,44 +1,34 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Icon } from "@/components/Icon";
+import { navItemsFor } from "@/components/nav-items";
 
-const ITEMS = [
-  { href: "/", label: "Beranda", icon: "🏠" },
-  { href: "/cek", label: "Cek Anak", icon: "📏" },
-  { href: "/resep", label: "Resep", icon: "🍲" },
-  { href: "/posyandu", label: "Posyandu", icon: "📅" },
-  { href: "/akun", label: "Akun", icon: "👤" },
-];
-
-export function BottomNav() {
+export function BottomNav({ role }: { role?: string | null }) {
   const pathname = usePathname();
+  const items = navItemsFor(role);
   return (
     <nav
       aria-label="Menu utama"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-kelor-100 bg-white pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-30 px-3 lg:hidden pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
-      <ul className="mx-auto grid max-w-3xl grid-cols-5">
-        {ITEMS.map((it) => {
+      <ul className="glass mx-auto grid max-w-md grid-cols-5 gap-1 !rounded-[2rem] p-1.5 shadow-xl">
+        {items.map((it) => {
           const active = it.href === "/" ? pathname === "/" : pathname.startsWith(it.href);
           return (
             <li key={it.href}>
               <Link
                 href={it.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${
-                  active ? "text-kelor-700" : "text-neutral-500"
+                className={`flex flex-col items-center gap-0.5 rounded-[1.5rem] py-2 text-[10.5px] font-bold transition ${
+                  active
+                    ? "bg-kelor-900 text-lime shadow-md"
+                    : "text-kelor-900/60 hover:bg-white/70 hover:text-kelor-900"
                 }`}
               >
-                <span
-                  aria-hidden
-                  className={`grid h-8 w-12 place-items-center rounded-full text-lg ${
-                    active ? "bg-kelor-100" : ""
-                  }`}
-                >
-                  {it.icon}
-                </span>
-                {it.label}
+                <Icon name={it.icon} className="h-5 w-5" />
+                <span className="max-w-full truncate px-0.5">{it.label}</span>
               </Link>
             </li>
           );
@@ -47,4 +37,3 @@ export function BottomNav() {
     </nav>
   );
 }
-

@@ -14,6 +14,11 @@ export interface SimpleState {
 }
 
 const num = (v: FormDataEntryValue | null) => parseFloat(String(v ?? "").replace(",", "."));
+/** Kolom opsional: kosong -> null; isi yang bukan angka -> NaN (ditolak server). */
+const numOpt = (v: FormDataEntryValue | null) => {
+  const s = String(v ?? "").trim();
+  return s === "" ? null : parseFloat(s.replace(",", "."));
+};
 
 /** Satu pengukuran (form di halaman anak): warga untuk anaknya, petugas untuk anak di wilayahnya. */
 export async function simpanPengukuran(_prev: SimpleState, fd: FormData): Promise<SimpleState> {
@@ -26,6 +31,8 @@ export async function simpanPengukuran(_prev: SimpleState, fd: FormData): Promis
       beratKg: num(fd.get("berat")),
       tinggiCm: num(fd.get("tinggi")),
       cara: String(fd.get("cara") ?? "") as MeasureMethod,
+      lingkarKepalaCm: numOpt(fd.get("lk")),
+      lilaCm: numOpt(fd.get("lila")),
     });
     if (!r.ok) return { error: r.error };
     revalidatePath(`/anak/${childId}`);
@@ -40,6 +47,8 @@ export interface BulkRow {
   beratKg: number;
   tinggiCm: number;
   cara: MeasureMethod;
+  lkCm?: number | null;
+  lilaCm?: number | null;
 }
 
 /** Input massal untuk Mode Kader: satu tanggal, banyak anak. */
@@ -57,6 +66,8 @@ export async function simpanBanyak(
       beratKg: Number(r.beratKg),
       tinggiCm: Number(r.tinggiCm),
       cara: r.cara,
+      lingkarKepalaCm: r.lkCm == null ? null : Number(r.lkCm),
+      lilaCm: r.lilaCm == null ? null : Number(r.lilaCm),
     });
   }
   revalidatePath("/kader", "layout");

@@ -7,7 +7,7 @@ export const metadata = {
 export default function BudgetPage() {
   return (
     <div className="space-y-5">
-      <div className="rounded-3xl bg-gradient-to-br from-jingga-700 to-jingga-500 p-5 text-white">
+      <div className="glass-dark p-6">
         <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold">
           🧮 Solusi Gizi Hemat Candirejo
         </span>

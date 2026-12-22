@@ -105,3 +105,18 @@ Agar orang tua dan kader bisa melakukan pencegahan sebelum anak jatuh ke kategor
 
 ### C. Deteksi Salah Input (WHO Biologically Implausible Values)
 Jika nilai Z-score berada di luar batas biologis wajar ($z_{\text{TB/U}} < -6$ atau $> +6$, $z_{\text{BB/U}} < -6$ atau $> +5$, $z_{\text{BB/TB}} < -5$ atau $> +5$), sistem menolak penyimpanan otomatis atau menampilkan peringatan agar kader/ibu memeriksa kembali apakah ada salah ketik angka berat, tinggi, atau tanggal lahir.
+
+---
+
+## 6. Data Pelengkap: Lingkar Kepala (LK) & LILA
+
+Di Posyandu, selain BB dan TB, kader juga mencatat **Lingkar Kepala (LK)** dan **Lingkar Lengan Atas (LILA)**. Keduanya disimpan di tabel `measurements` (kolom `lingkar_kepala_cm` dan `lila_cm`, migrasi [`0003_lk_lila.sql`](../supabase/migrations/0003_lk_lila.sql)) dan **opsional**.
+
+> **Penting:** LK dan LILA **tidak dipakai untuk menentukan stunting**. Status stunting tetap hanya dari **TB/U** (jenis kelamin + tanggal lahir + tinggi/panjang badan). Dengan demikian alur pada bagian 1 sampai 5 tidak berubah.
+
+| Data | Fungsi | Perlakuan di aplikasi |
+|---|---|---|
+| **LK** | Memantau pertumbuhan kepala (mis. mikrosefali) | Dicatat dan ditampilkan di riwayat dan export Excel. Rentang valid 20 sampai 65 cm. Belum ada z-score LK/U. |
+| **LILA** | Skrining gizi kurang / gizi buruk akut | Rentang valid 5 sampai 30 cm. Dinilai **hanya untuk usia 6 sampai 59 bulan**: < 11,5 cm gizi buruk, 11,5 sampai < 12,5 cm gizi kurang, >= 12,5 cm normal. |
+
+Logika penilaian ada di [`src/lib/ukuran-pelengkap.ts`](../src/lib/ukuran-pelengkap.ts) (dengan unit test `ukuran-pelengkap.test.ts`). Input tersedia di form pengukuran halaman anak dan di Input Massal Mode Kader; kolom **LK (cm)**, **LILA (cm)**, dan **Status LILA** juga muncul pada sheet *Data Anak* di export Excel.

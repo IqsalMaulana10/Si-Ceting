@@ -8,7 +8,7 @@ export const metadata = {
 export default function ResepPage() {
   return (
     <div className="space-y-5">
-      <div className="rounded-3xl bg-gradient-to-br from-kelor-900 to-kelor-700 p-5 text-white">
+      <div className="glass-dark p-6">
         <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold">
           🍲 Dapur Gizi Candirejo
         </span>
@@ -20,7 +20,7 @@ export default function ResepPage() {
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href="/budget"
-            className="rounded-xl bg-jingga-500 px-3.5 py-2 text-xs font-extrabold text-white shadow hover:bg-jingga-700"
+            className="btn-lime px-4 py-2 text-xs"
           >
             🧮 Buka Kalkulator Budget 10rb →
           </Link>

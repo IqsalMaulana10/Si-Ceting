@@ -49,7 +49,7 @@ export function DusunFilter({ dusun, selected }: { dusun: { id: number; nama: st
         else p.delete("dusun");
         router.push(`${pathname}?${p.toString()}`);
       }}
-      className="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-base font-semibold"
+      className="w-full rounded-xl border border-kelor-200 bg-white/80 px-3 py-2.5 text-base font-semibold"
     >
       <option value="">Semua dusun</option>
       {dusun.map((d) => (

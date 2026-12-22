@@ -10,7 +10,7 @@ export default function KebunPage() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-3xl bg-gradient-to-br from-kelor-900 to-kelor-700 p-5 text-white">
+      <div className="glass-dark p-6">
         <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold">
           🌿 Ketahanan Pangan Rumah Tangga
         </span>

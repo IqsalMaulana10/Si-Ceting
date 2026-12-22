@@ -2,7 +2,17 @@
 
 import { useMemo, useState } from "react";
 import { GrowthChart } from "@/components/GrowthChart";
+import { LilaBadge } from "@/components/StatusBadge";
 import { DISCLAIMER } from "@/lib/constants";
+import {
+  klasifikasiLila,
+  LILA_MAX,
+  LILA_MIN,
+  LILA_UMUR_MAX,
+  LILA_UMUR_MIN,
+  LK_MAX,
+  LK_MIN,
+} from "@/lib/ukuran-pelengkap";
 import {
   assess,
   expectedMethod,
@@ -58,6 +68,8 @@ export function CekForm() {
   const [ukur, setUkur] = useState("");
   const [berat, setBerat] = useState("");
   const [tinggi, setTinggi] = useState("");
+  const [lk, setLk] = useState("");
+  const [lila, setLila] = useState("");
   const [metode, setMetode] = useState<MeasureMethod | "">("");
   const [futureError, setFutureError] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -73,6 +85,11 @@ export function CekForm() {
 
   const beratNum = parseFloat(berat.replace(",", "."));
   const tinggiNum = parseFloat(tinggi.replace(",", "."));
+  // LK dan LILA opsional: kosong = tidak dipakai, terisi tapi tidak wajar = tolak.
+  const lkAda = lk.trim() !== "";
+  const lilaAda = lila.trim() !== "";
+  const lkNum = parseFloat(lk.replace(",", "."));
+  const lilaNum = parseFloat(lila.replace(",", "."));
 
   const errors: string[] = [];
   if (!sex) errors.push("Pilih jenis kelamin anak.");
@@ -80,6 +97,12 @@ export function CekForm() {
   if (!ukur) errors.push("Isi tanggal pengukuran.");
   if (!(beratNum > 0)) errors.push("Isi berat badan (kg).");
   if (!(tinggiNum > 0)) errors.push("Isi tinggi/panjang badan (cm).");
+  if (lkAda && !(lkNum >= LK_MIN && lkNum <= LK_MAX)) {
+    errors.push(`Lingkar kepala tidak wajar (${LK_MIN}-${LK_MAX} cm), atau kosongkan.`);
+  }
+  if (lilaAda && !(lilaNum >= LILA_MIN && lilaNum <= LILA_MAX)) {
+    errors.push(`LILA tidak wajar (${LILA_MIN}-${LILA_MAX} cm), atau kosongkan.`);
+  }
   if (futureError) errors.push("Tanggal tidak boleh di masa depan.");
 
   const result = useMemo(() => {
@@ -96,18 +119,18 @@ export function CekForm() {
   }, [submitted, sex, lahir, ukur, beratNum, tinggiNum, metodeFinal]);
 
   const input =
-    "w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-base outline-none focus:border-kelor-700 focus:ring-2 focus:ring-kelor-200";
+    "w-full rounded-xl border border-kelor-200 bg-white/80 px-4 py-3 text-base outline-none focus:border-kelor-700 focus:ring-2 focus:ring-kelor-200";
   const label = "mb-1 block text-sm font-semibold text-neutral-700";
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 lg:grid lg:grid-cols-[27rem_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           setFutureError(lahir > todayIso() || ukur > todayIso());
           setSubmitted(true);
         }}
-        className="space-y-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-kelor-100"
+        className="space-y-4 glass p-4 lg:sticky lg:top-24 lg:p-6"
       >
         <div>
           <label className={label} htmlFor="nama">
@@ -133,7 +156,7 @@ export function CekForm() {
                 className={`rounded-xl border-2 px-4 py-3 text-base font-bold ${
                   sex === v
                     ? "border-kelor-700 bg-kelor-100 text-kelor-900"
-                    : "border-neutral-300 bg-white text-neutral-600"
+                    : "border-kelor-200 bg-white/80 text-neutral-600"
                 }`}
               >
                 {t}
@@ -212,6 +235,38 @@ export function CekForm() {
           </div>
         </div>
 
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className={label} htmlFor="lk">
+              Lingkar kepala (cm) <span className="font-normal text-neutral-400">opsional</span>
+            </label>
+            <input
+              id="lk"
+              inputMode="decimal"
+              placeholder="contoh 46,5"
+              className={input}
+              value={lk}
+              onChange={(e) => setLk(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className={label} htmlFor="lila">
+              LILA (cm) <span className="font-normal text-neutral-400">opsional</span>
+            </label>
+            <input
+              id="lila"
+              inputMode="decimal"
+              placeholder="contoh 14,5"
+              className={input}
+              value={lila}
+              onChange={(e) => setLila(e.target.value)}
+            />
+          </div>
+        </div>
+        <p className="-mt-2 text-xs text-neutral-500">
+          LK dan LILA hanya data pelengkap. Status stunting tetap dihitung dari tinggi menurut umur.
+        </p>
+
         <fieldset>
           <legend className={label}>
             Cara mengukur{" "}
@@ -236,7 +291,7 @@ export function CekForm() {
                 className={`rounded-xl border-2 px-3 py-2.5 text-sm font-bold ${
                   metodeFinal === v
                     ? "border-kelor-700 bg-kelor-100 text-kelor-900"
-                    : "border-neutral-300 bg-white text-neutral-600"
+                    : "border-kelor-200 bg-white/80 text-neutral-600"
                 }`}
               >
                 {t}
@@ -255,11 +310,23 @@ export function CekForm() {
 
         <button
           type="submit"
-          className="w-full rounded-2xl bg-kelor-700 px-4 py-4 text-lg font-extrabold text-white shadow hover:bg-kelor-900"
+          className="w-full rounded-full bg-kelor-700 px-4 py-4 text-lg font-extrabold text-white shadow hover:bg-kelor-900"
         >
           Cek Sekarang
         </button>
       </form>
+
+      {!result && (
+        <div className="glass hidden min-h-72 flex-col items-center justify-center gap-2 p-8 text-center lg:flex">
+          <p className="font-[family-name:var(--font-display)] text-xl font-extrabold text-kelor-900">
+            Hasil muncul di sini
+          </p>
+          <p className="max-w-sm text-sm text-kelor-900/60">
+            Isi data anak di sebelah kiri, lalu tekan <b>Cek Sekarang</b> untuk melihat status gizi, rincian
+            Z-score WHO, dan grafik pertumbuhan.
+          </p>
+        </div>
+      )}
 
       {result && (
         <section aria-live="polite" className="space-y-4">
@@ -287,7 +354,7 @@ export function CekForm() {
             </div>
           )}
 
-          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-kelor-100">
+          <div className="glass p-4">
             <h2 className="mb-2 text-base font-extrabold text-kelor-900">Rincian (standar WHO)</h2>
             <table className="w-full text-sm">
               <thead>
@@ -317,8 +384,38 @@ export function CekForm() {
             </table>
           </div>
 
+          {(lkAda || lilaAda) && (
+            <div className="space-y-2 glass p-4">
+              <h2 className="text-base font-extrabold text-kelor-900">Data pelengkap</h2>
+              {lilaAda && (
+                <p className="text-sm">
+                  LILA <b>{lilaNum} cm</b>{" "}
+                  {klasifikasiLila(lilaNum, result.ageMonths) ? (
+                    <LilaBadge kategori={klasifikasiLila(lilaNum, result.ageMonths)} />
+                  ) : (
+                    <span className="text-neutral-500">
+                      (LILA dinilai untuk usia {LILA_UMUR_MIN}-{LILA_UMUR_MAX} bulan)
+                    </span>
+                  )}
+                </p>
+              )}
+              {lkAda && (
+                <p className="text-sm">
+                  Lingkar kepala <b>{lkNum} cm</b>{" "}
+                  <span className="text-neutral-500">
+                    (dicatat saja; pembanding LK menurut umur belum tersedia, tanyakan ke kader atau bidan
+                    bila ragu)
+                  </span>
+                </p>
+              )}
+              <p className="text-xs text-neutral-500">
+                Bagian ini tidak mengubah status stunting di atas.
+              </p>
+            </div>
+          )}
+
           {sex && (
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-kelor-100">
+            <div className="glass p-4">
               <div className="mb-2 flex gap-2">
                 {(
                   [

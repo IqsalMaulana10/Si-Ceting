@@ -38,19 +38,19 @@ export default async function AnakSayaPage() {
       </div>
 
       {list.length === 0 ? (
-        <div className="rounded-2xl bg-white p-5 text-sm text-neutral-600 shadow-sm ring-1 ring-kelor-100">
+        <div className="glass p-5 text-sm text-neutral-600">
           Belum ada data anak yang terhubung ke akun Anda. Minta kader atau admin desa untuk
           mendaftarkan anak Anda.
         </div>
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {list.map((c) => {
             const l = last.get(c.id);
             return (
               <li key={c.id}>
                 <Link
                   href={`/anak/${c.id}`}
-                  className="block rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 hover:ring-kelor-200"
+                  className="block glass p-4 hover:ring-kelor-200"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>

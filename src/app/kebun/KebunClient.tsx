@@ -111,7 +111,7 @@ export function KebunClient({ today }: { today: string }) {
   return (
     <div className="space-y-5">
       {/* Tab Switcher */}
-      <div className="grid grid-cols-2 gap-2 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-kelor-100">
+      <div className="grid grid-cols-2 gap-2 glass p-1.5">
         <button
           type="button"
           onClick={() => setTab("panduan")}
@@ -154,7 +154,7 @@ export function KebunClient({ today }: { today: string }) {
           {/* Form Tambah Tanaman Keluarga */}
           <form
             onSubmit={tambahKebun}
-            className="space-y-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-kelor-100"
+            className="space-y-3 glass p-4"
           >
             <h2 className="text-base font-extrabold text-kelor-900">
               + Catat Tanaman Kebun Gizi Baru
@@ -167,7 +167,7 @@ export function KebunClient({ today }: { today: string }) {
                 <select
                   value={selectedPlantId}
                   onChange={(e) => setSelectedPlantId(e.target.value)}
-                  className="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm font-semibold"
+                  className="w-full rounded-xl border border-kelor-200 bg-white/80 px-3 py-2.5 text-sm font-semibold"
                 >
                   {GARDEN_GUIDES.map((g) => (
                     <option key={g.id} value={g.id}>
@@ -184,7 +184,7 @@ export function KebunClient({ today }: { today: string }) {
                   type="date"
                   value={tglTanam}
                   onChange={(e) => setTglTanam(e.target.value)}
-                  className="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-kelor-200 bg-white/80 px-3 py-2 text-sm"
                   required
                 />
               </div>
@@ -198,12 +198,12 @@ export function KebunClient({ today }: { today: string }) {
                 value={lokasi}
                 onChange={(e) => setLokasi(e.target.value)}
                 placeholder="Misal: Ember Samping Dapur / Pekarangan Depan"
-                className="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-kelor-200 bg-white/80 px-3 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
-              className="w-full rounded-xl bg-kelor-700 py-3 text-sm font-extrabold text-white shadow hover:bg-kelor-900"
+              className="w-full rounded-full bg-kelor-700 py-3 text-sm font-extrabold text-white shadow hover:bg-kelor-900"
             >
               Mulai Pantau & Buat Checklist Panen
             </button>
@@ -334,7 +334,7 @@ function GuideCard({
   onStartPlant: () => void;
 }) {
   return (
-    <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-kelor-100">
+    <div className="glass p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3.5">
           <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-kelor-100 text-3xl">
@@ -381,7 +381,7 @@ function GuideCard({
       <button
         type="button"
         onClick={onStartPlant}
-        className="mt-4 w-full rounded-xl bg-kelor-700 py-2.5 text-xs font-extrabold text-white hover:bg-kelor-900"
+        className="mt-4 w-full rounded-full bg-kelor-700 py-2.5 text-xs font-extrabold text-white hover:bg-kelor-900"
       >
         + Tambahkan ke Checklist Tanam Rumah Saya
       </button>
