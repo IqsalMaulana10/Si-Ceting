@@ -19,14 +19,9 @@ Seluruh dokumentasi proses bisnis, rumus perhitungan medis, dan arsitektur tekni
 
 ---
 
-## Akun Percontohan (Demo)
+## Akun
 
-| Peran | ID Pengguna | Password | PIN | Hak Akses Utama |
-|---|---|---|---|---|
-| **Admin Desa** | `CR-0001` | `YudPMJ8v` | `620303` | Membuat akun warga/kader/desa, reset password & PIN (`/admin`) |
-| **Pemerintah Desa** | `CR-0002` | `Desa1234` | `123456` | Dashboard pantauan stunting 20 dusun & unduh laporan desa (`/desa`) |
-| **Kader Posyandu** | `CR-0003` | `Kader123` | `654321` | Kelola balita Dusun Pucangsari, input massal, rekap & absensi (`/kader`) |
-| **Warga / Ibu** | `CR-0004` | `Warga123` | `112233` | Pantau grafik WHO & riwayat tumbuh kembang anak sendiri (`/anak`) |
+Pendaftaran akun tidak dibuka untuk umum. Akun (Admin Desa, Pemerintah Desa, Kader, Warga) dibuat oleh Admin Desa. Untuk membuat akun admin pertama, gunakan `scripts/create-admin.mjs`; untuk data contoh pengembangan, gunakan `scripts/seed-dummy.mjs`.
 
 ---
 
